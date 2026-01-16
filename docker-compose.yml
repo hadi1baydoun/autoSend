@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  algonney-bot:
+    build: .
+    container_name: algonney-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Persist tracking files to avoid duplicate replies after restarts
+      - ./replied_tweets.json:/app/replied_tweets.json
+      - ./post_history.json:/app/post_history.json
+      # Optional: Mount opt-in file if you use it
+      - ./reply_optin.txt:/app/reply_optin.txt
+    # Use host timezone for accurate scheduling
+    environment:
+      - TZ=Asia/Beirut
